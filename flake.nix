@@ -60,6 +60,7 @@
   {
     nixosConfigurations = nixpkgs.lib.genAttrs [
       "rowan-laptop"
+      "rowan-gaming"
       "rowan-desktop"
       "rowan-server"
       "rowan-laptop-test"
