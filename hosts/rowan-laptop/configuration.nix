@@ -104,11 +104,14 @@
         "desktop" = {
           id = "UA3EZN4-6MVM676-4GOTJBU-KHDZRUT-TCMO4NO-Q7ZHNM5-ESXFTNX-I3VZCA7";
         };
+        "rowan-gaming" = {
+          id = "BBPQ7A2-YUC3K3B-G5J24GN-GGNL3HX-CA3FSPU-CDYPJSK-HAU5GPU-2JLLEQ3";
+        };
       };
       folders = {
         "bvjky-kxgig" = {
           path = "/home/rowan/syncthing/Sync";
-          devices = [ "desktop" ];
+          devices = [ "desktop" "rowan-gaming" ];
         };
       };
     };

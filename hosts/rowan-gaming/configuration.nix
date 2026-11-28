@@ -89,7 +89,26 @@
     #   enableSSHSupport = true;
   };
 
-  # TODO: add syncthing configuration
+  # Syncthing
+  services.syncthing = {
+    enable = true;
+    openDefaultPorts = true;
+    user = "rowan";
+    dataDir = "/home/rowan/syncthing";
+    configDir = "/home/rowan/.config/syncthing";
+    settings = {
+      devices = {
+        "rowan-laptop" = { id = "DS5Z3LS-YRTVBEB-CFZBOOA-TS5VUEZ-EIL4P2X-3LVRB3S-E5KWCHK-CXQPEA5"; };
+        "rowan-desktop" = { id = "UA3EZN4-6MVM676-4GOTJBU-KHDZRUT-TCMO4NO-Q7ZHNM5-ESXFTNX-I3VZCA7"; };
+      };
+      folders = {
+        "bvjky-kxgig" = {
+          path = "/home/rowan/syncthing/Sync";
+          devices = [ "rowan-laptop" "rowan-desktop" ];
+        };
+      };
+    };
+  };
 
   # Open ports in the firewall.
   # networking.firewall.allowedTCPPorts = [ ... ];

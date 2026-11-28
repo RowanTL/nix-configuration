@@ -115,11 +115,12 @@
     settings = {
       devices = {
         "rowan-laptop" = {id = "DS5Z3LS-YRTVBEB-CFZBOOA-TS5VUEZ-EIL4P2X-3LVRB3S-E5KWCHK-CXQPEA5"; };
+        "rowan-gaming" = {id = "BBPQ7A2-YUC3K3B-G5J24GN-GGNL3HX-CA3FSPU-CDYPJSK-HAU5GPU-2JLLEQ3"; };
       };
       folders = {
         "bvjky-kxgig" = {
           path = "/home/rowan/syncthing/Sync";
-          devices = [ "rowan-laptop" ];
+          devices = [ "rowan-laptop" "rowan-gaming" ];
         };
       };
     };
