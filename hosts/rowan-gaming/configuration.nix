@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 
 {
   imports = [
@@ -10,8 +10,16 @@
     ../../modules/os/de/sway.nix
     ../../modules/os/greeters/noctalia-greeter.nix
     ../../modules/os/virtualization.nix
+    ../../modules/os/syncthing.nix
   ];
+  syncthing.enable = true;
   power.enable = true;
+  # TLP defaults to the "performance" platform profile on AC, which makes the
+  # Dell firmware run the fans near max. Use "balanced" and let clocks scale.
+  services.tlp.settings = {
+    PLATFORM_PROFILE_ON_AC = "balanced";
+    CPU_SCALING_GOVERNOR_ON_AC = lib.mkForce "schedutil";
+  };
   bluetooth.enable = true;
   steam.enable = true;
   sway.enable = true;
@@ -89,26 +97,6 @@
     #   enableSSHSupport = true;
   };
 
-  # Syncthing
-  services.syncthing = {
-    enable = true;
-    openDefaultPorts = true;
-    user = "rowan";
-    dataDir = "/home/rowan/syncthing";
-    configDir = "/home/rowan/.config/syncthing";
-    settings = {
-      devices = {
-        "rowan-laptop" = { id = "DS5Z3LS-YRTVBEB-CFZBOOA-TS5VUEZ-EIL4P2X-3LVRB3S-E5KWCHK-CXQPEA5"; };
-        "rowan-desktop" = { id = "UA3EZN4-6MVM676-4GOTJBU-KHDZRUT-TCMO4NO-Q7ZHNM5-ESXFTNX-I3VZCA7"; };
-      };
-      folders = {
-        "bvjky-kxgig" = {
-          path = "/home/rowan/syncthing/Sync";
-          devices = [ "rowan-laptop" "rowan-desktop" ];
-        };
-      };
-    };
-  };
 
   # Open ports in the firewall.
   # networking.firewall.allowedTCPPorts = [ ... ];

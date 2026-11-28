@@ -8,7 +8,9 @@
     ../../modules/os/greeters/noctalia-greeter.nix
     ../../modules/os/steam.nix
     ../../modules/os/de/sway.nix
+    ../../modules/os/syncthing.nix
   ];
+  syncthing.enable = true;
 
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
@@ -105,26 +107,6 @@
     #   enableSSHSupport = true;
   };
 
-  # Syncthing
-  services.syncthing = {
-    enable = true;
-    openDefaultPorts = true;
-    user = "rowan";
-    dataDir = "/home/rowan/syncthing";
-    configDir = "/home/rowan/.config/syncthing";
-    settings = {
-      devices = {
-        "rowan-laptop" = {id = "DS5Z3LS-YRTVBEB-CFZBOOA-TS5VUEZ-EIL4P2X-3LVRB3S-E5KWCHK-CXQPEA5"; };
-        "rowan-gaming" = {id = "BBPQ7A2-YUC3K3B-G5J24GN-GGNL3HX-CA3FSPU-CDYPJSK-HAU5GPU-2JLLEQ3"; };
-      };
-      folders = {
-        "bvjky-kxgig" = {
-          path = "/home/rowan/syncthing/Sync";
-          devices = [ "rowan-laptop" "rowan-gaming" ];
-        };
-      };
-    };
-  };
 
 
 

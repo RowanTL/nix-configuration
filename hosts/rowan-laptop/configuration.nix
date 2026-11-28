@@ -11,7 +11,9 @@
     ../../modules/os/de/sway.nix
     ../../modules/os/greeters/noctalia-greeter.nix
     ../../modules/os/virtualization.nix
+    ../../modules/os/syncthing.nix
   ];
+  syncthing.enable = true;
   intel.enable = true;
   power.enable = true;
   bluetooth.enable = true;
@@ -92,30 +94,6 @@
     #   enableSSHSupport = true;
   };
 
-  # Syncthing
-  services.syncthing = {
-    enable = true;
-    openDefaultPorts = true;
-    user = "rowan";
-    dataDir = "/home/rowan/syncthing";
-    configDir = "/home/rowan/.config/syncthing";
-    settings = {
-      devices = {
-        "desktop" = {
-          id = "UA3EZN4-6MVM676-4GOTJBU-KHDZRUT-TCMO4NO-Q7ZHNM5-ESXFTNX-I3VZCA7";
-        };
-        "rowan-gaming" = {
-          id = "BBPQ7A2-YUC3K3B-G5J24GN-GGNL3HX-CA3FSPU-CDYPJSK-HAU5GPU-2JLLEQ3";
-        };
-      };
-      folders = {
-        "bvjky-kxgig" = {
-          path = "/home/rowan/syncthing/Sync";
-          devices = [ "desktop" "rowan-gaming" ];
-        };
-      };
-    };
-  };
 
   # Open ports in the firewall.
   # networking.firewall.allowedTCPPorts = [ ... ];
