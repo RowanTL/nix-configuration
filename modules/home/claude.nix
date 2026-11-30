@@ -1,10 +1,10 @@
 { lib, config, pkgs, ... }:
 
 let
-  reaVersion = "6.8.0";
+  reaVersion = "7.0.0";
   reaSrc = pkgs.fetchzip {
     url = "https://registry.npmjs.org/rea-agents/-/rea-agents-${reaVersion}.tgz";
-    hash = "sha256-OKeV2yZE56BEkkaM0n91k7oeSrS/ScqCD+EivIVLpx0=";
+    hash = "sha256-31sPGwoLwVBso2M4peCa0DOXoBPjNbZLloJDUuBoEV0=";
     stripRoot = false;
   };
   mattpocockSkills = pkgs.fetchFromGitHub {
@@ -47,5 +47,7 @@ in
         reverse-engineer-anything = "${reaSrc}/package/skills/reverse-engineer-anything";
       };
     };
+
+    home.file.".claude/CLAUDE.md".source = ../non_nix/claude/CLAUDE.md;
   };
 }

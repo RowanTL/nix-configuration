@@ -3,10 +3,14 @@
 {
   options = {
     home-helix.enable
-      = lib.mkEnableOption "enable custom helix";  
+      = lib.mkEnableOption "enable custom helix";
   };
-  
+
   config = lib.mkIf config.home-helix.enable {
+    home.sessionVariables = {
+      EDITOR = "hx";
+      SUDO_EDITOR = "hx";
+    };
     programs.helix = {
       enable = true;
       settings = {
@@ -42,7 +46,7 @@
             A-E = "remove_selections";
             i = "move_char_right";
             I = "no_op";
-            
+
             w = "move_next_word_end";
             W = "move_next_long_word_end";
             j = "move_next_word_start";
