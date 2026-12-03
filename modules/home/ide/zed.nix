@@ -35,6 +35,7 @@ in
         matlab-language-server
         matlab_ls
         gnumake
+        taplo
       ];
       extensions = [
         "nix"
