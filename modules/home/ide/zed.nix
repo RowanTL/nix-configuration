@@ -61,6 +61,11 @@ in
           metrics = false;
         };
         show_edit_predictions = false;
+        agent.dock = "right";
+        project_panel.dock = "left";
+        git_panel.dock = "left";
+        collaboration_panel.dock = "left";
+        outline_panel.dock = "left";
         languages = {
           Python = {
             language_servers = [ "ruff" "ty" "!basedpyright" ];
