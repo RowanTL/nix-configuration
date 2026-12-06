@@ -21,12 +21,6 @@
       options = [ "nofail" "exec" ];
     };
 
-  fileSystems."/mnt/ssd" =
-    { device = "/dev/disk/by-uuid/7c0bfaf9-d976-48e4-9aae-f2c3c479c225";
-      fsType = "ext4";
-      options = [ "nofail" "exec" ];
-    };
-
   # custom kernel for gaming
   # boot.kernelPackages = pkgs.linuxPackages_zen;
   boot.kernelPackages = pkgs.linuxPackages_xanmod_latest;
