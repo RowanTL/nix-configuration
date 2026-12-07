@@ -38,6 +38,14 @@ in
               "(?d)venv"
               "(?d)node_modules"
               "(?d)target"
+              # c/c++, make, cmake build output
+              "(?d)build"
+              "(?d)cmake-build-*"
+              "(?d)CMakeFiles"
+              "(?d)CMakeCache.txt"
+              "(?d).cache"
+              # elm
+              "(?d)elm-stuff"
             ];
           };
         };
