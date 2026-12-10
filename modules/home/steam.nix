@@ -7,6 +7,15 @@ let
     hash = "sha256-SKRbhCHhhpwxDfLdN9E6ViPP2nfrwdLuCnOnUPJxtRI=";
     stripRoot = false;
   };
+  # no-hats-bgum: removes cosmetics. Its author says not to
+  # preload no_hats_bgum.vpk, so it goes straight into custom/ below instead of
+  # through programs.tf2-preload, which repacks every VPK it is given.
+  noHats = pkgs.fetchzip {
+    url = "https://gamebanana.com/dl/1928418";
+    extension = "zip";
+    hash = "sha256-0DonSPv1YgXVmwzISA2CQu5InFzvU56ocBAHtJubTr0=";
+    stripRoot = false;
+  };
 in
 {
   imports = [ inputs.tf2-nix.homeManagerModules.default ];
@@ -282,5 +291,9 @@ in
       particles.explosion = "toon-explosions";
       particles.flamethrower = "reduced-flames";
     };
+
+    # Not preloaded, see noHats above
+    home.file."${config.programs.mastercomfig.tfDir}/custom/no_hats_bgum.vpk".source =
+      "${noHats}/no_hats_bgum_master/no_hats_bgum.vpk";
   };
 }
