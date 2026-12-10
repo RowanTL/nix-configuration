@@ -200,6 +200,14 @@ in
           };
         };
 
+        # Crit and mini-crit text above players' heads, in a different font
+        crit-text.source = "${pkgs.fetchzip {
+          url = "https://gamebanana.com/dl/1917615";
+          extension = "zip";
+          hash = "sha256-ZHguyoKmiV2JJoOSDRTflmn9LZhfoJ7Uty8X4iLPaY0=";
+          stripRoot = false;
+        }}/SMW Crits.vpk";
+
         # First person animations, using the 70 FOV versions to match my
         # viewmodel_fov
         sniper-animations.source = "${pkgs.fetchzip {
