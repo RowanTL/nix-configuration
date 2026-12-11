@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, system, inputs, ... }:
 
 # Thanks to this tutorial
 # https://nixos-and-flakes.thiscute.world/nixos-with-flakes/start-using-home-manager
@@ -17,6 +17,7 @@
   home.packages = with pkgs; [
     fastfetch
     signal-desktop
+    inputs.serein.packages.${system}.default
 
     # archives
     zip

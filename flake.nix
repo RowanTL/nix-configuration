@@ -17,6 +17,10 @@
     tf2-nix = {
       url = "github:RowanTL/tf2-nix";
     };
+    serein = {
+      url = "github:ViceVerse-cz/Serein";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = { self, nixpkgs, home-manager, ... } @ inputs:

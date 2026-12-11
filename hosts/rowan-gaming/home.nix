@@ -29,7 +29,6 @@
   home.homeDirectory = "/home/rowan";
 
   home.packages = with pkgs; [
-    goofcord
     rand-al'thor
     # libreoffice-fresh
     blender
