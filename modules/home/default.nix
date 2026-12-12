@@ -11,7 +11,6 @@
     ./shell.nix
   ];
 
-  # Truly need this here to use flakes :(
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
   home.packages = with pkgs; [
@@ -54,7 +53,6 @@
     nil
   ];
 
-  # enable and use librewolf as default web browser
   programs.librewolf = {
     enable = true;
     # Can add extra config here if wanted
@@ -64,11 +62,12 @@
     };
   };
   xdg.mimeApps.enable = true;
+  xdg.configFile."mimeapps.list".force = true;
   xdg.mimeApps.associations.added = {
     "x-scheme-handler/claude-cli" = "claude-code-url-handler.desktop";
   };
   xdg.mimeApps.defaultApplications = {
-    "x-scheme-handler/discord" = "legcord.desktop";
+    "x-scheme-handler/discord" = "cz.viceverse.serein.desktop";
     "x-scheme-handler/sgnl" = "signal.desktop";
     "x-scheme-handler/signalcaptcha" = "signal.desktop";
     "x-scheme-handler/http" = "librewolf.desktop";
