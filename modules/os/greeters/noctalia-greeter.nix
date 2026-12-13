@@ -27,5 +27,8 @@
         };
       };
     };
+
+    # noctalia-greeter runs under greetd, so unlock the keyring via its PAM service
+    security.pam.services.greetd.enableGnomeKeyring = true;
   };
 }
