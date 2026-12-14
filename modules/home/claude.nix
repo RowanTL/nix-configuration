@@ -4,7 +4,7 @@ let
   reaVersion = "7.1.0";
   reaSrc = pkgs.fetchzip {
     url = "https://registry.npmjs.org/rea-agents/-/rea-agents-${reaVersion}.tgz";
-    hash = "sha256-X244L8HOJptlfN+Glz+F9fFXYYYaKEmWRs4MlnluRV0=";
+    hash = "sha256-UFdG0X+TRiABWitRXj8RbWOyyZTtTQ8IC/H4Uh2yKrk=";
     stripRoot = false;
   };
   mattpocockSkills = pkgs.fetchFromGitHub {
