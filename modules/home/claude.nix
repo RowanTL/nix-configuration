@@ -1,10 +1,10 @@
 { lib, config, pkgs, ... }:
 
 let
-  reaVersion = "7.0.0";
+  reaVersion = "7.1.0";
   reaSrc = pkgs.fetchzip {
     url = "https://registry.npmjs.org/rea-agents/-/rea-agents-${reaVersion}.tgz";
-    hash = "sha256-31sPGwoLwVBso2M4peCa0DOXoBPjNbZLloJDUuBoEV0=";
+    hash = "sha256-X244L8HOJptlfN+Glz+F9fFXYYYaKEmWRs4MlnluRV0=";
     stripRoot = false;
   };
   mattpocockSkills = pkgs.fetchFromGitHub {
@@ -41,6 +41,19 @@ in
       mcpServers = {
         nixos.command = lib.getExe pkgs.mcp-nixos;
         rea.command = lib.getExe reaMcp;
+        wordcraft = {
+          command = "${pkgs.wordcraft}/bin/wordcraft-cli";
+          args = [ "mcp" "--connect" "127.0.0.1:7981" ];
+        };
+        # file-based mode: the read/write roots are the only place it can touch disk
+        wordcraft-files = {
+          command = "${pkgs.wordcraft}/bin/wordcraft-cli";
+          args = [
+            "mcp"
+            "--automation-read-root" "${config.home.homeDirectory}/Documents"
+            "--automation-write-root" "${config.home.homeDirectory}/Documents/wordcraft"
+          ];
+        };
       };
 
       skills = mattpocockSkillSet // {

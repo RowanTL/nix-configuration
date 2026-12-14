@@ -51,6 +51,11 @@
 
     # global language servers
     nil
+
+    # Office suite
+    craft-fonts
+    wordcraft
+    gridcraft
   ];
 
   programs.librewolf = {
