@@ -15,13 +15,19 @@
         "https://nix-community.cachix.org"
       ];
 
-      extra-substituters = [ "https://noctalia.cachix.org" ];
+      extra-substituters = [
+        "https://noctalia.cachix.org"
+        "https://rowantl.cachix.org"
+      ];
 
       trusted-public-keys = [
         "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
       ];
 
-      extra-trusted-public-keys = [ "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4=" ];
+      extra-trusted-public-keys = [
+        "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+        "rowantl.cachix.org-1:5KB4uXdOwQAP8DfToUiLQ5ks9GzuD94Y4fG7XUxiXiQ="
+      ];
 
       trusted-users = [ "root" "@wheel" ];
     };
