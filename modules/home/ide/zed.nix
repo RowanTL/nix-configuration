@@ -52,6 +52,8 @@ in
         "haskell"
         "elm"
         "make"
+        "csv"
+        "git-firefly"
       ];
       userSettings = {
         helix_mode = true;
