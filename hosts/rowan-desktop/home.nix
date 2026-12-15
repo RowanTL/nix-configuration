@@ -36,7 +36,6 @@
 
   home.packages = with pkgs; [
     rand-al'thor
-    davinci-resolve
   ];
 
   programs.bash = {

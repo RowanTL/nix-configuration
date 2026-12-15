@@ -217,6 +217,10 @@ in
           stripRoot = false;
         }}/SMW Crits.vpk";
 
+        # Removes unusual effects. Part of the noHats download, but this one
+        # is fine to preload.
+        no-unusuals.source = "${noHats}/no_hats_bgum_master/no_unusuals.vpk";
+
         # First person animations, using the 70 FOV versions to match my
         # viewmodel_fov
         sniper-animations.source = "${pkgs.fetchzip {
