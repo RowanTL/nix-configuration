@@ -18,8 +18,6 @@
     fastfetch
     signal-desktop
     inputs.serein.packages.${system}.default
-    # temporary: switch to pkgs.godot_4_8 once nixos-unstable has it
-    inputs.nixpkgs-godot.legacyPackages.${system}.godot_4_8
 
     # archives
     zip
