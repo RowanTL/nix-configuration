@@ -284,13 +284,18 @@ in
         hash = "sha256-yrnpQ6KzMNheem2bkWlSgLA7vaomULRGt4BTwBS6CRQ=";
         stripRoot = false;
       }}/download/toon_explosions_v1.1.vpk";
-      particleMods.reduced-flames.source = "${pkgs.fetchzip {
-        url = "https://gamebanana.com/dl/1027935";
-        extension = "rar";
-        nativeBuildInputs = [ pkgs.unar ];
-        hash = "sha256-5nyZEQPFdn8RIuUxbQ1eeQoLho+BJyTijRvXVD3puYM=";
-        stripRoot = false;
-      }}/nofire";
+      # Keeps the Dragon's Fury effects, see non_nix/tf2/reduced-flames.py
+      particleMods.reduced-flames.source = "${pkgs.runCommand "reduced-flames" { } ''
+        ${config.programs.tf2-preload.python}/bin/python3 ${../non_nix/tf2/reduced-flames.py} \
+          ${config.programs.tf2-preload.casualPreLoader} \
+          ${pkgs.fetchzip {
+            url = "https://gamebanana.com/dl/1027935";
+            extension = "rar";
+            nativeBuildInputs = [ pkgs.unar ];
+            hash = "sha256-5nyZEQPFdn8RIuUxbQ1eeQoLho+BJyTijRvXVD3puYM=";
+            stripRoot = false;
+          }}/nofire "$out"
+      ''}";
       # Rocket, stickybomb and grenade explosions
       particles.explosion = "toon-explosions";
       particles.flamethrower = "reduced-flames";
