@@ -9,6 +9,7 @@
     ./claude.nix
     ./ssh.nix
     ./shell.nix
+    ./librewolf.nix
   ];
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
@@ -59,14 +60,6 @@
     gridcraft
   ];
 
-  programs.librewolf = {
-    enable = true;
-    # Can add extra config here if wanted
-    # https://nixos.wiki/wiki/Librewolf
-    settings = {
-      "browser.toolbars.bookmarks.visibility" = "never";
-    };
-  };
   xdg.mimeApps.enable = true;
   xdg.configFile."mimeapps.list".force = true;
   xdg.mimeApps.associations.added = {
@@ -89,4 +82,5 @@
   home-claude.enable = true;
   home-ssh.enable = true;
   home-shell.enable = true;
+  home-librewolf.enable = true;
 }
