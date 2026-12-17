@@ -3,6 +3,8 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
+    # temporary: godot_4_8 is merged in master but not yet in nixos-unstable
+    nixpkgs-godot.url = "github:nixos/nixpkgs/912590dfa4bbdac9931a1fb497d96d27ec215d7d";
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";

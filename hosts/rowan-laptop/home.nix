@@ -32,7 +32,6 @@
     rand-al'thor
     # libreoffice-fresh
     blender
-    godot
   ];
 
   programs.bash = {
