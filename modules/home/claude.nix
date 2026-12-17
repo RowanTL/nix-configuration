@@ -54,6 +54,7 @@ in
             "--automation-write-root" "${config.home.homeDirectory}/Documents/wordcraft"
           ];
         };
+        godot.command = lib.getExe pkgs.godot-mcp;
       };
 
       skills = mattpocockSkillSet // {
