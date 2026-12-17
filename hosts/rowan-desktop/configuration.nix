@@ -9,8 +9,10 @@
     ../../modules/os/steam.nix
     ../../modules/os/de/sway.nix
     ../../modules/os/syncthing.nix
+    ../../modules/os/i2pd.nix
   ];
   syncthing.enable = true;
+  i2pd.enable = true;
 
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
