@@ -36,8 +36,6 @@ in
   config = lib.mkIf cfg.enable {
     programs.librewolf = {
       enable = true;
-      # Can add extra config here if wanted
-      # https://nixos.wiki/wiki/Librewolf
       settings = {
         "browser.toolbars.bookmarks.visibility" = "never";
       };
@@ -89,6 +87,9 @@ in
           "browser.urlbar.speculativeConnect.enabled" = false;
           "browser.send_pings" = false;
           "geo.enabled" = false;
+
+          # No JavaScript. Also stops script-based fingerprinting and IP leaks.
+          "javascript.enabled" = false;
 
           # Land on the i2pd console.
           "browser.startup.homepage" = "http://127.0.0.1:7070";
