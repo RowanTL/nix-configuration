@@ -78,7 +78,9 @@
     #  vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
     #  wget
     distrobox
+    uhk-agent
   ];
+  services.udev.packages = [ pkgs.uhk-udev-rules ];
 
   # nvidia settings, rtx 2080 ti
   services.xserver.videoDrivers = [ "nvidia" ];
