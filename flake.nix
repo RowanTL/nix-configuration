@@ -17,6 +17,9 @@
     tf2-nix = {
       url = "github:RowanTL/tf2-nix";
     };
+    blender-cuda = {
+      url = "github:adithyagenie/blender-cuda-nixos";
+    };
     serein = {
       url = "github:ViceVerse-cz/Serein";
       inputs.nixpkgs.follows = "nixpkgs";

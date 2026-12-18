@@ -19,6 +19,7 @@
         "https://noctalia.cachix.org"
         "https://rowantl.cachix.org"
         "https://cache.nixos-cuda.org"
+        "https://adithyagenie.cachix.org"
       ];
 
       trusted-public-keys = [
@@ -29,6 +30,7 @@
         "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
         "rowantl.cachix.org-1:5KB4uXdOwQAP8DfToUiLQ5ks9GzuD94Y4fG7XUxiXiQ="
         "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
+        "adithyagenie.cachix.org-1:h6BSMboeVfxyrULWuRQqAyweo4AJRATekb88xotfQwc="
       ];
 
       trusted-users = [ "root" "@wheel" ];

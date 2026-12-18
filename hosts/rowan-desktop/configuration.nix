@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, inputs, ... }:
 
 {
   imports = [
@@ -79,8 +79,7 @@
     #  wget
     distrobox
     uhk-agent
-    # cudaSupport is needed for Cycles to see the GPU (default build has no CUDA)
-    (blender.override { cudaSupport = true; })
+    inputs.blender-cuda.packages.${pkgs.stdenv.hostPlatform.system}.blender-with-cuda-unstable
   ];
   services.udev.packages = [ pkgs.uhk-udev-rules ];
 
