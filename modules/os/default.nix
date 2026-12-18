@@ -18,6 +18,7 @@
       extra-substituters = [
         "https://noctalia.cachix.org"
         "https://rowantl.cachix.org"
+        "https://cache.nixos-cuda.org"
       ];
 
       trusted-public-keys = [
@@ -27,6 +28,7 @@
       extra-trusted-public-keys = [
         "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
         "rowantl.cachix.org-1:5KB4uXdOwQAP8DfToUiLQ5ks9GzuD94Y4fG7XUxiXiQ="
+        "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
       ];
 
       trusted-users = [ "root" "@wheel" ];

@@ -79,6 +79,8 @@
     #  wget
     distrobox
     uhk-agent
+    # cudaSupport is needed for Cycles to see the GPU (default build has no CUDA)
+    (blender.override { cudaSupport = true; })
   ];
   services.udev.packages = [ pkgs.uhk-udev-rules ];
 
