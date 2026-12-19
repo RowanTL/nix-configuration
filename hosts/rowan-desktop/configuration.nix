@@ -44,6 +44,15 @@
   # kde so I can play TF2
   services.desktopManager.plasma6.enable = true;
 
+  # Keep KWallet from claiming org.freedesktop.secrets under Plasma, so
+  # gnome-keyring is the only Secret Service in both sway and KDE. Otherwise
+  # brave (--password-store=gnome-libsecret) gets a different encryption key
+  # per session and loses its saved logins/cookies on every switch.
+  environment.etc."xdg/kwalletrc".text = ''
+    [org.freedesktop.secrets]
+    apiEnabled=false
+  '';
+
   # Set your time zone.
   time.timeZone = "America/Chicago";
 
