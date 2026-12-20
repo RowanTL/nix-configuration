@@ -25,6 +25,11 @@ let
     runtimeInputs = [ pkgs.nodejs ];
     text = ''exec npx -y rea-agents@${reaVersion} mcp'';
   };
+  blenderMcp = pkgs.writeShellApplication {
+    name = "blender-mcp";
+    runtimeInputs = [ pkgs.uv pkgs.git ];
+    text = ''exec uvx --from "git+https://projects.blender.org/lab/blender_mcp.git#subdirectory=mcp" blender-mcp'';
+  };
 in
 {
   options = {
@@ -55,6 +60,8 @@ in
           ];
         };
         godot.command = lib.getExe pkgs.godot-mcp;
+        # needs the Blender Lab add-on running in Blender 5.1+ (enable Allow Online Access)
+        blender.command = lib.getExe blenderMcp;
       };
 
       skills = mattpocockSkillSet // {
