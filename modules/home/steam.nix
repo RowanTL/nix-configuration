@@ -132,6 +132,14 @@ in
           hash = "sha256-2bvvGOCukYs9OzMhYweYoQqcXXvGZTFvm7lIYpKkyU4=";
           stripRoot = false;
         }}/pg3d_demoman_stickybomb.vpk";
+        # Old rocket and sticky jumper models
+        # The archive is a single VPK, so fetchzip gives the file itself
+        old-rocket-sticky-jumper.source = "${pkgs.fetchzip {
+          url = "https://gamebanana.com/dl/1043055";
+          extension = "zip";
+          hash = "sha256-w9Cix/GkVSNUJ4hcNb/gYknRGXShCAbBQjLdWl2DKYo=";
+          stripRoot = false;
+        }}";
         machina.source = "${pkgs.fetchzip {
           url = "https://gamebanana.com/dl/1668109";
           extension = "zip";
