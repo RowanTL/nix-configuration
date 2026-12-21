@@ -68,6 +68,16 @@ in
             "--automation-write-root" "${config.home.homeDirectory}/Documents/photocraft"
           ];
         };
+        # live mode: bridges to a running app started with
+        # `photocraft --control 7982 --control-token-file ~/.config/photocraft/control-token`
+        photocraft-live = {
+          command = "${pkgs.photocraft}/bin/photocraft-cli";
+          args = [
+            "mcp"
+            "--bridge" "127.0.0.1:7982"
+            "--control-token-file" "${config.home.homeDirectory}/.config/photocraft/control-token"
+          ];
+        };
         godot.command = lib.getExe pkgs.godot-mcp;
         # needs the Blender Lab add-on running in Blender 5.1+ (enable Allow Online Access)
         blender.command = lib.getExe blenderMcp;
