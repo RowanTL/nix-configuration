@@ -62,8 +62,10 @@
               criteria = "DP-2";
               scale = 1.0;
               status = "enable";
-              mode = "1366x768";
-              position = "-768,0";
+              # 1366x768 isn't in this monitor's mode list; screen capture of it
+              # fails with "Invalid stride", which breaks flameshot/grim
+              mode = "1280x720";
+              position = "-720,0";
               transform = "270";
             }
             {
