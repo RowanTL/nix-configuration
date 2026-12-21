@@ -59,6 +59,15 @@ in
             "--automation-write-root" "${config.home.homeDirectory}/Documents/wordcraft"
           ];
         };
+        # headless mode: file access only under the read/write roots
+        photocraft = {
+          command = "${pkgs.photocraft}/bin/photocraft-cli";
+          args = [
+            "mcp"
+            "--automation-read-root" "${config.home.homeDirectory}/Documents"
+            "--automation-write-root" "${config.home.homeDirectory}/Documents/photocraft"
+          ];
+        };
         godot.command = lib.getExe pkgs.godot-mcp;
         # needs the Blender Lab add-on running in Blender 5.1+ (enable Allow Online Access)
         blender.command = lib.getExe blenderMcp;
