@@ -18,6 +18,7 @@
     fastfetch
     signal-desktop
     inputs.serein.packages.${system}.default
+    inputs.aeri.packages.${system}.default
 
     # archives
     zip

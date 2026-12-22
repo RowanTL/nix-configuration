@@ -20,15 +20,17 @@ jobs:
           cd mirror.git
           git push --mirror https://${{ secrets.NIX_MIRROR_TOKEN }}@github.com/RowanTL/nix-configuration.git
           # The lock update commits carry [skip ci], which also suppresses the
-          # push trigger on serein-cache.yml, so dispatch it explicitly.
+          # push trigger on the cache workflows, so dispatch the cache workflows explicitly.
           if ! git cat-file -e "$OLD^{commit}" 2>/dev/null \
              || ! git diff --quiet "$OLD" main -- flake.lock flake.nix; then
-            echo "flake.lock/flake.nix changed; dispatching serein-cache"
-            echo "RUN_SEREIN=1" >> "$GITHUB_ENV"
+            echo "flake.lock/flake.nix changed; dispatching cache builds"
+            echo "RUN_CACHE=1" >> "$GITHUB_ENV"
           fi
 
-      - name: Trigger serein cache build
-        if: env.RUN_SEREIN == '1'
+      - name: Trigger cache builds
+        if: env.RUN_CACHE == '1'
         env:
           GH_TOKEN: ${{ secrets.NIX_MIRROR_TOKEN }}
-        run: gh workflow run serein-cache.yml --repo RowanTL/nix-configuration --ref main
+        run: |
+          gh workflow run serein-cache.yml --repo RowanTL/nix-configuration --ref main
+          gh workflow run aeri-cache.yml --repo RowanTL/nix-configuration --ref main

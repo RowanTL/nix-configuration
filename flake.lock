@@ -1,5 +1,25 @@
 {
   "nodes": {
+    "aeri": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797970506,
+        "narHash": "sha256-GC51B0SDiu7LlPEboCMitOa1+UbzQvaRxsQkN6DcwS4=",
+        "owner": "grapedjuice",
+        "repo": "ytm-rs",
+        "rev": "c213380e7bb6468b2f7adf5c8d3537ad732bc4d6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "grapedjuice",
+        "repo": "ytm-rs",
+        "type": "github"
+      }
+    },
     "blender-cuda": {
       "inputs": {
         "flake-parts": "flake-parts",
@@ -196,6 +216,7 @@
     },
     "root": {
       "inputs": {
+        "aeri": "aeri",
         "blender-cuda": "blender-cuda",
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs_2",
