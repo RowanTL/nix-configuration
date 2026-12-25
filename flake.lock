@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798082824,
-        "narHash": "sha256-9E3KVhl6AcZaMMi7LZoFthNIM7LNYfA8YfmCQHFN/s0=",
+        "lastModified": 1798175434,
+        "narHash": "sha256-KYTUUmEzkXGYc+txo9/lQz0UmtUUktRb76/YHrJPiHk=",
         "owner": "grapedjuice",
         "repo": "ytm-rs",
-        "rev": "ba82fbd2ccc08613049382d6fd383344801fe2ad",
+        "rev": "e906fcf049a6e549d13873a5659c18b139344134",
         "type": "github"
       },
       "original": {
@@ -234,11 +234,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798095820,
-        "narHash": "sha256-8mSfV2sLccgFQJavQtDmwRFEY4tdekVpOyHmhRorA+Q=",
+        "lastModified": 1798181860,
+        "narHash": "sha256-0OM95LLGMpfPri+ubK1QVfXLRal4aDNOKRen69KW4L0=",
         "owner": "ViceVerse-cz",
         "repo": "Serein",
-        "rev": "0eb5eafca66d40999bfe6c073e9f4701f80f26f0",
+        "rev": "4ffd86cb4d3660ce22eab1f741bad0e3009dfc3a",
         "type": "github"
       },
       "original": {
