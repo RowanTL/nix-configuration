@@ -10,6 +10,11 @@ final: prev: {
     patches = (old.patches or [ ]) ++ [ ./gnome-keyring-open-session-crash.patch ];
   });
 
+  # codegraph refuses to run on Node >= 25 (V8 turboshaft Zone OOM when it
+  # compiles tree-sitter grammars, colbymchenry/codegraph#81), but nixpkgs
+  # links it against the default nodejs-slim (26.x). Pin it to Node 22 LTS.
+  codegraph = prev.codegraph.override { nodejs-slim = final.nodejs-slim_22; };
+
   # TEMPORARY: fastmcp 3.4.x's test_storage_data_structure snapshot predates the
   # mcp SDK's `issuer` field on OAuthClientInformationFull, so the test fails
   # (library behaviour is fine). Breaks mcp-nixos. Applied to every python
