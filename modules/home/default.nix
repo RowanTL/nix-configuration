@@ -19,6 +19,7 @@
     signal-desktop
     inputs.serein.packages.${system}.default
     inputs.aeri.packages.${system}.default
+    codegraph
 
     # archives
     zip
